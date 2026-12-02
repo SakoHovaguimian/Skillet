@@ -1,0 +1,7 @@
+interface:
+  display_name: "Audit App Store Listing"
+  short_description: "Audit a live App Store listing and choose one change"
+  default_prompt: "Use $audit-app-store-listing on this App Store URL and target storefront. Compare three comparable apps and recommend one change with exact copy or a screenshot brief and a metric."
+
+policy:
+  allow_implicit_invocation: false

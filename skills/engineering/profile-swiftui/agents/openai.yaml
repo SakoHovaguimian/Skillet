@@ -1,0 +1,7 @@
+interface:
+  display_name: "Profile SwiftUI"
+  short_description: "Diagnose SwiftUI bottlenecks with Instruments traces"
+  default_prompt: "Use $profile-swiftui to diagnose this interaction, connect the Instruments evidence to source, and recommend the smallest fix with a matched before-and-after metric."
+
+policy:
+  allow_implicit_invocation: false

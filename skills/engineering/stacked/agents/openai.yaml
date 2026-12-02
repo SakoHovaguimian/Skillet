@@ -1,0 +1,7 @@
+interface:
+  display_name: "Stacked PRs"
+  short_description: "Split a change into reviewable GitHub PR stacks"
+  default_prompt: "Use $stacked to split my current branch into stacked GitHub PRs and publish them after I approve the plan."
+
+policy:
+  allow_implicit_invocation: false
