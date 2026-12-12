@@ -1,6 +1,6 @@
 # iOS plan-readiness lenses
 
-Load this supplemental reference after the stack-neutral planning skill's readiness lenses when an iOS repository-backed plan is confirmed. Apply only the lenses relevant to the task.
+Collect relevant iOS evidence during preflight. Apply it after the shared planner's general readiness checks, or directly if that planner is unavailable.
 
 ## iOS architecture
 

@@ -8,129 +8,112 @@ disable-model-invocation: true
 
 ## Outcome
 
-Produce one reviewed implementation specification that another agent can execute
-without this conversation or installed skills. Preserve the source plan's concrete
-feature detail and settled intent; add current evidence, local conventions,
-decision boundaries, and execution gates. Own readiness review and the final
-specification. Leave implementation to a later user instruction.
+Review readiness and deliver one self-contained implementation specification.
+Preserve settled intent and concrete feature details. Add current evidence,
+local conventions, decision boundaries, and execution gates. Leave implementation
+to a later user instruction.
 
 ## Inputs and preconditions
 
-Accept a plan from conversational planning or any other source. Inherit supplied
-answers before asking questions. Obtain:
+Inherit supplied answers. Discover repository facts before asking for missing
+decisions.
 
-- The source plan, its identity/version, decision record, and actual approval
-  evidence. Ask for the plan if unavailable; label missing approval evidence
-  unknown rather than inferring consent from the plan's wording.
-- Selected platforms: BE/API, Web, iOS, in any combination; exact editable
-  repositories; reference-only projects; non-goals and deferred decisions.
-  Discover readable repository facts and ask only about unresolved scope or
-  targets. Confirm ambiguous candidates before treating them as editable.
-- Implementation orchestration: inherit an explicit yes/no decision from the
-  source plan or user instructions. If unknown, ask whether to use multi-agent
-  orchestration for implementation; do not silently choose either mode or ask
-  again once settled. Continue independent discovery while awaiting the answer,
-  but settle it before the final execution package. If yes, prepare the worker
-  handoffs required by the specification contract; if no, retain one implementation
-  owner and omit the delegation section.
-- Review delegation, off unless expressly authorized; requested model/reasoning
-  settings, if any; and existing operational permissions. Keep review delegation
-  separate from future implementation orchestration: permission for implementation
-  workers does not authorize review workers.
+- **Plan.** Accept any source. Obtain the plan, identity/version, decision record,
+  and actual approval evidence. Ask for a missing plan. Mark undocumented approval
+  unknown regardless of wording.
+- **Scope.** Identify selected platforms (any combination of BE/API, Web, iOS),
+  exact editable repositories, reference-only projects, non-goals, and deferrals.
+  Ask only about unresolved scope or targets. Confirm ambiguous candidates
+  before treating them as editable.
+- **Review.** Delegate only with express review authorization. Record requested
+  model/reasoning settings and existing operational permissions. Permission for
+  future implementation workers never authorizes review workers.
+- **Implementation.** Inherit an explicit orchestration choice from the plan or
+  user. If unknown, ask whether to use multi-agent orchestration. Continue
+  independent discovery while waiting, but settle this before the final package.
+  If yes, prepare worker handoffs per the specification contract. If no, retain
+  one implementation owner and omit the delegation section.
 
-Resolve supporting links relative to the directory containing this installed
-`SKILL.md`, not the working directory or original repository checkout. Load the
-references at their workflow steps; they are part of this skill's installed bundle.
+Resolve bundled links from this installed `SKILL.md` directory. Load each
+required reference at its workflow step.
 
 ## Workflow
 
-1. Extract outcomes, workflows, acceptance criteria, accepted decisions, relevant
-   rejected alternatives, deferred dependencies, and authorization. Separate
-   user-approved choices from draft proposals. Classify review deltas as
-   clarification, evidence correction, or material change. A material change
-   alters scope, behavior, contracts, architecture, ownership, dependencies, or
-   permissions; show the delta and obtain its decision before adopting it. Do not
-   seek blanket reapproval of an unchanged approved plan.
-2. Reuse still-current discovery. Verify relevant revisions and consequential
-   local changes; inspect applicable AGENTS.md files, routed engineering/style/
-   business guides, tooling configuration, nearest usable same-layer examples,
-   their direct callers, and actual registration. Locate the real guides when an
-   entry point is missing or boilerplate. Record exact paths and symbols. Read
-   the selected sections of [Platform readiness](references/platform-readiness.md)
-   and trace each workflow, including its relevant security boundaries.
-3. Read [Specification contract](references/spec-contract.md). Build its Pattern
-   Lock and a separate style/tooling profile for each target. Verify named
-   artifacts or mark them proposed. Connect consequential implementation choices
-   to lock rows. An existing example must actually fit the responsibility and
-   current rules; shared template lineage does not establish compliance.
-4. Resolve gaps with targeted questions, without restarting the product
-   interview. For missing patterns or material contradictions, name affected lock
-   rows, searched areas, nearest candidates and why they fail. Propose the
-   smallest concrete resolution with files, responsibilities, interfaces, and a
-   short illustrative sketch when useful. Ask at most three questions per batch,
-   recommend a choice with its tradeoff, pause dependent work, and yield for an
-   answer. Complete only independent read-only discovery before yielding; silence
-   is not approval. Reopen settled decisions only on material new evidence.
-5. Distinguish a new business entity following an established pattern from a new
-   ownership, layering, data-flow, lifecycle, registration, caching, persistence,
-   or component-composition pattern. Require approval for the latter; outcome
-   approval alone does not supply it. For an approved new pattern, schedule one
-   representative implementation and an update to the existing maintained guide
-   before wider reuse. Keep upstream changes inside authorized repository scope.
-6. Preserve sound sequencing and concrete contracts while forming complete
-   dependency-ordered slices. Apply the slice, delegation, verification, and
-   authorization requirements in the specification contract. When orchestration
-   is approved, split work by ownership and dependencies without a fixed total
-   worker limit, and give each worker its complete context package before editing.
-   Schedule concurrent work within verified runtime limits. Explain material
-   reordering. For deferred decisions, mark every dependent slice BLOCKED;
-   preserve independent ready work. If a client needs absent backend capability,
-   ask whether to include BE work, defer the behavior, or accept expressly
-   labelled mock-only scope.
-7. Assign READY, PARTIAL, or BLOCKED using the specification contract. Report
-   approval and execution authorization separately. Resolve open material
-   questions before an unconditional package; deliberate deferral permits only a
-   bounded PARTIAL package. Missing overall approval alone is an authorization
-   status, not proof that technical discovery failed.
-8. Assemble the single canonical package defined in the specification contract,
-   then apply the composition prose pass. Include concrete source-plan detail;
-   do not substitute generic guardrails for models, routes, limits, mutation
-   semantics, file changes, recovery, or observable acceptance criteria. Stop
-   after delivering the review and proposed execution package.
+1. Extract outcomes, workflows, acceptance criteria, settled choices, relevant
+   rejected alternatives, deferred dependencies, and authorization. Distinguish
+   approvals from proposals. Classify each delta as clarification, evidence
+   correction, or material change. Show and obtain a decision before adopting
+   changes to scope, behavior, contracts, architecture, ownership, dependencies,
+   or permissions. Reopen settled choices only on material new evidence. Never
+   request blanket reapproval of an unchanged approved plan.
+2. Reuse current discovery. Verify revisions and consequential local changes.
+   Inspect applicable `AGENTS.md` files, routed engineering/style/business guides,
+   tooling configuration, nearest usable same-layer examples, direct callers, and
+   actual registration. Find maintained guides when entry points are missing
+   or boilerplate.
+   Read selected sections of [Platform readiness](references/platform-readiness.md)
+   and trace each workflow and relevant security boundary. Record paths and symbols.
+3. Read the [specification contract](references/spec-contract.md). Build its Pattern
+   Lock and per-target style/tooling profiles. Verify named artifacts or mark
+   them proposed. Map consequential choices to rows. Check example fit against
+   actual responsibilities and current rules regardless of shared template ancestry.
+4. Resolve gaps without restarting product discovery. For missing patterns or
+   material contradictions, show affected rows, searched areas, nearest candidates,
+   and why they fail. Recommend the smallest resolution with files,
+   responsibilities, interfaces, and a short sketch when helpful.
+   - A new business entity can follow a known pattern. Require pattern approval
+     for new ownership, layering, data flow, lifecycle, registration, caching,
+     persistence, or component composition. Outcome approval alone is insufficient.
+     For each approved new pattern, schedule one representative implementation
+     and an update to the existing maintained guide before wider reuse.
+   - If a client needs missing backend capability, ask whether to include BE
+     work, defer the behavior, or accept explicitly labeled mock-only scope.
+   - Ask at most three targeted questions per batch, each with a recommendation
+     and tradeoff. Pause dependent work, finish only independent read-only
+     discovery, then yield for answers. Silence grants no approval.
+5. Form complete dependency-ordered slices under the contract's sequencing,
+   delegation, verification, and authorization rules. Preserve sound ordering and
+   concrete contracts. Explain material reordering. Mark every slice dependent
+   on a deferral BLOCKED and retain independent ready work. When orchestration
+   is approved, assign by ownership and dependencies without a fixed worker cap.
+   Require each worker to receive its complete context package before editing.
+   Schedule concurrency within verified runtime limits.
+6. Assign READY, PARTIAL, or BLOCKED per contract. Report approval and execution
+   authority separately. Resolve material questions before unconditional handoff.
+   Deliberate deferral permits at most a bounded PARTIAL package. Missing overall
+   approval alone does not lower technical readiness.
+7. Assemble the canonical package, then apply the Composition prose pass. Preserve
+   concrete models, routes, limits, mutation semantics, file changes, recovery,
+   and observable acceptance criteria alongside guardrails. Stop after delivery.
 
 ## Constraints
 
-- Keep this review read-only: do not edit application code or instructions, add
+- Keep review read-only. Never edit application code or instructions, add
   dependencies, start servers, run builds/tests/migrations, create branches or
-  worktrees, commit, push, or deploy. Output in chat; create no audits, scratch
+  worktrees, commit, push, or deploy. Deliver in chat. Create no audits, scratch
   exports, source/history copies, or specification files unless requested.
-- Use each source for its responsibility. User requirements and approved
-  exceptions define intended outcomes. Target instructions define conventions;
-  code establishes current behavior and wiring. The canonical backend establishes
-  current API, identity, authorization, validation, and errors. Design references
-  define scoped appearance/interaction. Templates and siblings are reference-only.
-  Surface material conflicts rather than choosing a convenient source. Describe
-  both current and intended contracts for approved changes.
-- Preserve repository boundaries and deliberate local differences. Do not expand
-  scope for a discovered dependency, copy a template's rules into a descendant,
-  or assume the implementer has a referenced skill. Carry the permanent guardrails
-  from the specification contract into the execution package; keep this review's
-  read-only restrictions out of that implementation instruction.
-- Scale inspection and output to the feature. Do not invent frameworks, flags,
-  fallback layers, migrations, background machinery, or documentation to fill
-  the format. Never weaken checks, expose secrets or private payloads, invent
-  evidence, or claim successful verification that this review did not perform.
+- Follow user requirements and approved exceptions for intent, target instructions
+  for conventions, code for behavior and wiring, and scoped designs for appearance
+  and interaction. Use the canonical backend for current API, identity,
+  authorization, validation, and errors. Surface material conflicts and show
+  current and approved intended contracts.
+- Keep templates and siblings reference-only. Never impose template rules on a
+  descendant. Preserve local differences and repository boundaries even for
+  upstream dependencies. Carry permanent contract guardrails into execution
+  and leave review-only restrictions here.
+- Scale review and output to the feature. Never invent frameworks, flags, fallback
+  layers, migrations, background machinery, or documentation to fill the format.
+  Never weaken checks, expose secrets or private payloads, fabricate evidence, or
+  claim unperformed verification.
 
 ## Composition
 
-Treat conversational planning as an upstream producer, not a workflow to rerun.
-Do not invoke an implementation workflow during this review. Keep this skill
-usable when installed alone.
+Consume prior planning without rerunning it. Never invoke implementation during review.
 
 <interface>
 | Invokes | When | Carries in | Expects back | If unavailable |
 | --- | --- | --- | --- | --- |
-| `$unslop` | Once the complete review artifact is technically final and this workflow owns the final prose pass | The full artifact, decisions, evidence anchors, readiness labels, and authorization boundaries | Clearer prose with technical meaning and structure preserved | Deliver unchanged and note the skipped pass |
+| `$unslop` | Final review, if this workflow owns it | Complete artifact, decisions, evidence anchors, readiness labels, authorization boundaries | Clearer prose, same technical meaning and structure | Deliver unchanged and note the skipped pass |
 </interface>
 
 Invoke `$unslop` once on the complete user-facing artifact after its technical
@@ -146,29 +129,26 @@ guardrail through that pass.
 
 ## Failure handling
 
-- If the plan, target, or a required reference is inaccessible, name what is
-  missing and block affected work; ask for the minimum source or decision needed.
-  Do not fabricate a plan or plausible reference.
-- If a bundled supporting file is missing, identify the resolved installed path
-  and request a complete skill reinstall. Do not substitute the original checkout
-  silently or continue without its readiness requirements.
-- If a command's behavior or permission is uncertain, inspect its definition and
-  classify it for later verification instead of running it during review.
-- If delegated implementation settings cannot be verified in the review runtime,
-  record them as execution prerequisites. If settings are known unavailable,
-  report the limitation and require an acceptable alternative before delegation;
-  never silently substitute or claim configuration that did not occur.
-- If revisions or contracts materially change, reopen affected lock rows and
-  decisions only. Do not discard user changes, reset the checkout, or repeat the
-  whole review for harmless unrelated differences.
+- Missing plan, target, or required reference. Name the gap, block affected work,
+  and request the minimum source or decision. Never invent substitutes.
+- Missing bundled file. Report the resolved installed path and request a complete
+  reinstall. Never silently use the source checkout or skip readiness requirements.
+- Unclear command behavior or permission. Inspect its definition and classify it
+  for later verification without running it.
+- Unverified implementation worker settings. Record execution prerequisites.
+  For known unavailable settings, report the limitation and require acceptance
+  of an alternative before delegation. Never silently substitute or claim
+  unconfigured settings.
+- Changed revisions or contracts. Reopen only materially affected rows and
+  decisions. Preserve user changes, never reset, and skip unrelated re-review.
 
 ## Output contract
 
-Return a short readiness statement and classified material deltas, followed by
-one self-contained, clearly delimited Implement Spec using
-[Specification contract](references/spec-contract.md). Identify ready and blocked
-scope, approval evidence/status, and the first eligible slice. For a BLOCKED
-result, return the concrete blockers and decisions without an executable start
-instruction. Keep questions targeted and stop for answers when required. Do not
-claim compilation, runtime correctness, visual parity, production readiness, or
-security certification from a read-only readiness review.
+Start with brief readiness, ready/blocked scope, approval evidence/status,
+first eligible slice, and classified material deltas. Follow with one self-contained
+Implement Spec following the specification contract, executable
+without this conversation or installed skills. Delimit it with `Begin Implement Spec`
+and `End Implement Spec`. For BLOCKED, give concrete blockers and decisions and omit
+the executable start instruction. Stop for required answers. Never claim compilation,
+runtime correctness, visual parity, production readiness, or security certification
+from read-only review.
