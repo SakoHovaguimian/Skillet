@@ -18,8 +18,22 @@ For follow-ups, find the named directions, screens and states before inferring n
 
 1. `ITERATIONS` is the number of complete alternatives. Use the requested positive integer. Otherwise, a complete list of directions sets the count, an explicit single result means one, and the default is three. For a fresh request with partial directions, use the larger of three and the highest numbered slot. “Make #4 denser” implies four. Numbered steps in a flow do not count as directions.
 2. `SCREENS` is the number of primary phone views in each direction. Accept an ordered list directly or in `SCREEN_LIST`. If only a number is given, choose that many useful views. If neither is given, use the distinct original views, a single focused screen or a short journey for a new app, usually three screens. Several crops of one view count once.
-3. Multiply iterations by screens. Three directions with four screens each require twelve distinct primary frames, including in Both mode. Keep the same screen names and order across directions. A named confirmation, sheet or focused field counts when the user lists it as a screen. Otherwise keyboard layouts, overlays, component states, repairs and references are supporting work. Represent a named sheet as the full phone at that moment.
+3. A named confirmation, sheet or focused field counts when the user lists it as a screen. Otherwise keyboard layouts, overlays, component states, repairs and references are supporting work. Represent a named sheet as the full phone at that moment.
 4. Flag inconsistent counts, out-of-range directions and lists that disagree with the requested total. Never round, pad or silently truncate. Batch large requests without changing the total.
+
+## Plan the iteration matrix
+
+Before creating designs, list one row for each iteration and one column for each ordered screen. Fill every intersection with a planned primary frame. Total primary frames = `ITERATIONS × SCREENS`, including in Both mode. Use numbered rows until names are settled. Even an identical entry view needs its own top-level frame in each row.
+
+| Iteration | 1 · Browse | 2 · Detail | 3 · Confirm |
+| --- | --- | --- | --- |
+| 1 | 1.1 | 1.2 | 1.3 |
+| 2 | 2.1 | 2.2 | 2.3 |
+| 3 | 3.1 | 3.2 | 3.3 |
+
+These coordinates identify planned cells, never Figma node IDs. Keep the same ordered screen names and purposes across rows. A row owns its visual system, entry point and routes. A column shows alternatives for the same moment. Building only 1.1, 2.2 and 3.3 leaves six screens missing.
+
+Track the matrix outside the design canvas. As work progresses, record each cell's direction, screen, mode, source ID if applicable, saved frame ID, intended action and review status. Keep helper states separate. For another version of a selected direction, plan just the additional row. For targeted edits, track only the affected existing frames.
 
 ## Apply instructions and revisions
 

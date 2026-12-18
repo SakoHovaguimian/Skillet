@@ -5,7 +5,7 @@
 1. Capture the first affected Figma frame with real content, chrome and intended artwork. Inspect at phone size and full resolution. For a restyle, compare the unchanged source at matching scale. For a targeted edit, show the actual changed state, including any error or keyboard involved. A layer tree is insufficient.
 2. Inspect touch bounds, measure contrast and apply the relevant [text and content probes](resilience.md) to this view. Obtain the [screenshot critique](#obtain-a-fresh-critique) and [score the result](#score-the-result). Correct the highest-impact issues in the responsible frame or component. Capture the changed view again and reassess it against the same criteria.
 3. If a new direction starts with a shared or generic view such as sign-in, its approval covers only that view. Once it passes, repeat the same review and scoring on the first requested screen where the direction's decision is visible. Never add a screen for this purpose.
-4. Allow at most **two rounds of repairs per direction** across these early checks. The initial review and verification of the last repair do not consume repairs. Stop early on a pass. If a required screenshot cannot be inspected or a direction still falls short, keep the work already built, identify the exact shortfall and continue independent directions. Do not propagate an unapproved design.
+4. Allow at most **two rounds of repairs per direction** across these early checks. The initial review and verification of the last repair do not consume repairs. A pass ends the critique for this view and advances the row. If a required screenshot cannot be inspected or the direction still falls short after the repair budget, retain the work, mark the affected cells blocked and advance to the next row. Do not propagate an unapproved design.
 
 ## Obtain a fresh critique
 
@@ -36,9 +36,16 @@ A hidden or unreachable required action, misleading consequence, lost required c
 
 ## Final review
 
-Inspect all requested views in the saved file, including the last screen in each direction. For a targeted revision, limit the review to changed states and their dependents. Inspect adjacent views for regressions without restyling them.
+Inspect all requested views in the saved file, including the last screen in each direction. For a targeted revision, skip full-matrix and pairwise checks. Verify the existing affected IDs, changed states, dependents and immediate entry and exit paths only. Inspect adjacent views for regressions without restyling them.
 
-- Reconcile actual frame IDs, names, order, count and phone sizes with the brief. Inspect live text, Auto Layout, instances, image crops, shadow clipping, pinned bars and the last scrollable item. Confirm that the originals remain intact.
+- Inspect live text, Auto Layout, instances, image crops, shadow clipping, pinned bars and the last scrollable item. Confirm that the originals remain intact.
 - Apply [content stress checks](resilience.md) and [system comparisons](system.md#compare-the-built-frames). Compare [all pairs](directions.md#compare-the-directions) at the decision screen. Check [source fidelity](restyle.md#reject-drift) on every restyled view.
 - Inspect keyboard states, submit, errors and dismissal. Complete the [route verification](flows.md#verify-the-saved-prototype) for interactive work. Flag any blocker anywhere in the journey, even if the first view scored well.
 - Correct local defects in the narrowest appropriate layer. Verify changed views and affected links again. If a repair changes a scored view, replace its stale score. A score applies only to the view and state inspected.
+
+## Verify the iteration matrix
+
+1. For new work, read back the saved file. For every planned cell, resolve its node ID to a distinct editable top-level phone frame. Check the name, position, dimensions, actual content, row style and screen purpose. A matching name or a correct total alone cannot establish coverage. Reject placeholders, supporting states, wrong-screen duplicates and IDs reused across cells.
+2. Verify each row has every requested screen exactly once and every column covers all iterations. Count each matching saved frame once toward coverage. Flag a review-blocked frame separately even if it exists. Repair gaps and recheck until the distinct verified IDs cover the planned total or only genuine blockers remain. Do not extend a blocked row until its review passes.
+3. For each new interactive row, trace the [requested routes](flows.md#verify-the-saved-prototype) from its own entry. Confirm every requested screen is reachable through the intended controls and that destinations, returns and state stay in that direction. Respect explicitly standalone views and static requests. If a required transition is unknown, flag it rather than inventing a connection.
+4. Mark a row complete only when its frames, visual review and required connections pass. A fully inspected route can establish wiring, but only playback proves live behavior. Keep unverified, unwired or failed routes open. Report frame coverage separately from flow results. Nine verified frames with a broken link still leave an incomplete direction.

@@ -4,6 +4,22 @@ Use `$mobile-figma` in Codex or `/mobile-figma` in Claude Code. Connect a Figma 
 
 An iteration is a complete design direction. The screen count applies to each direction. Supporting states, including a keyboard shown over a form, stay outside the primary count unless you name them as screens.
 
+## Three iterations with three screens each
+
+> Use $mobile-figma to design a class booking app. Create 3 iterations with 3 screens each. Connect Browse, Class details and Confirmation. Let the directions start with availability, instructor and class type respectively.
+
+Expect **nine editable phone frames and three separate flows**. Read across a row to follow one flow. Read down a column to compare the same screen in different directions.
+
+| Direction | Browse | Class details | Confirmation |
+| --- | --- | --- | --- |
+| A · Availability | Browse A | Class details A | Confirmation A |
+| B · Instructor | Browse B | Class details B | Confirmation B |
+| C · Class type | Browse C | Class details C | Confirmation C |
+
+Each row carries its own style through all three screens. Selecting a class in Browse B opens Class details B and continues to Confirmation B. The first screenshot review happens during construction. You do not need to choose a winner for the other screens to be built.
+
+If Confirmation B is missing, the report should show 8 of 9 frames, identify the gap in B and explain what blocked it. If the frame exists but its link is broken, the report should show 9 of 9 frames and an incomplete flow in B.
+
 ## What to expect
 
 The skill reviews a screenshot before extending each direction. An independent reviewer is preferred when available and permitted. Otherwise the review is labeled as a self-review. The score describes that screen only. A score below 85/100 or a blocking issue triggers a repair, with up to two repair rounds per direction. If a direction stalls, the report identifies the affected view and the reason.

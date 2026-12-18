@@ -11,14 +11,14 @@
 ## Build in editable layers
 
 - Place new phone frames at page level on one page. Lay out each flow left to right, with one row per direction and aligned columns for corresponding screens. Name each frame by direction, order and purpose, such as “02 · By availability / 03 · Review booking”. Keep direction labels outside the viewport.
-- Track each direction, screen, mode, original ID, new frame ID, intended next action and review status privately. Keep components and supporting states outside the primary grid. Use these IDs when resuming a partially completed run.
+- Match each primary frame to its [matrix position](scope.md#plan-the-iteration-matrix). Keep component masters, overlays and supporting states outside the primary grid. Shared components may appear as instances inside multiple frames.
 - Load the real typefaces. Build [shared roles and component variants](system.md#build-with-a-clear-owner-for-each-decision) before repeating controls. Put pressed, selected, disabled, loading and saved feedback on the control that changed.
 - Use fixed phone viewports with real scroll overflow. Use Auto Layout for groups, padding, growing text and stable tap areas. Constrain line width and let labels grow vertically. Reserve absolute positioning for intentional overlays. Clip media or scrolling areas without clipping raised edges. Keep individual content assets replaceable.
 - Adapt emphasis, density and scroll behavior to each step. A shared system can support different card layouts.
 
 ## Connect the flow
 
-1. Use the [requested routes](flows.md#before-designing) to map each visible control to its trigger, ordered actions and destination or local state. Wire the supported paths with native prototype interactions and the [motion guidance](mobile-craft.md#motion). Give each direction its own named start when supported.
+1. Use the [requested routes](flows.md#before-designing) to map each visible control to its trigger, ordered actions and destination or local state. Wire the supported paths with native prototype interactions and the [motion guidance](mobile-craft.md#motion). Give each direction its own entry frame and name the flow start when supported. Use that row’s frame IDs for navigation, including branches and return paths.
 2. Navigate between top-level frames on the same page. Use a variant for local feedback and a dismissible overlay for a temporary surface. Supply a working exit from each temporary state. Use history only when it reliably reaches the intended previous view.
 3. Remap copied interactions, overlay targets and instance overrides to their own direction. Preserve selection, scroll and unfinished work across related steps. A fresh run must not inherit another row's state.
 4. Leave unknown or out-of-scope routes unwired in the alternatives. Preserve source connections. Do not imply that a prototype stores data, sends a message or makes a real purchase.
