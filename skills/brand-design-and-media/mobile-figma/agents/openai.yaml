@@ -1,0 +1,7 @@
+interface:
+  display_name: "Mobile Figma Designer"
+  short_description: "Design or refine mobile app flows in editable Figma frames"
+  default_prompt: "Use $mobile-figma to create editable phone screens from my idea or existing design, following my iteration count, screen list and art direction."
+
+policy:
+  allow_implicit_invocation: false
