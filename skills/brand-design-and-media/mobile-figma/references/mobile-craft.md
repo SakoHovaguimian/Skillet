@@ -1,6 +1,6 @@
 # Mobile visual craft
 
-Use the product's established system first. For a new design, start with these choices and adjust to the task. Work in logical phone units.
+Use the product's established system and [active theme](rune.md) first. The visual starting points below apply where the design is open. Work in logical phone units.
 
 ## Device and chrome
 
@@ -11,10 +11,10 @@ Use the product's established system first. For a new design, start with these c
 
 ## Type and spacing
 
-- Give the main decision one strong signal through position, scale or contrast. Use one or two type families. Start with a 32/38 title, 20/26 section heading and 14/20 supporting label. Use tabular figures for changing numbers. Wrap long labels and allow rows to grow.
-- For iOS start with 17/22 pt body text and at least 44 × 44 pt hit areas. For Android start with 16/24 sp body text and 48 × 48 dp targets. Expand the hit area around small symbols without overlapping neighbors.
-- Start with 16–20 side margins and 16 inside cards. Try 4 between tightly related lines, 8 from label to control, 12–16 between siblings and 24–32 between sections. Align baselines and optical edges. Use a single column for scanning, or two columns with a 12-unit gap when comparing visual items.
-- Group ordinary rows through alignment and spacing. Reserve cards for distinct objects. For concentric corners subtract the inset from the outer radius. A 24-unit corner around an image inset by 8 takes a 16-unit inner radius.
+- Give the main decision one strong signal through position, scale or contrast. Choose [RNFont styles](rune.md#typography) for the screen title, section headings, body and supporting labels. Use tabular figures for changing numbers. Wrap long labels and allow rows to grow.
+- For iOS use at least 44 × 44 pt hit areas. For Android use 48 × 48 dp targets. Expand the hit area around small symbols without overlapping neighbors.
+- Use [GRLayout and GRSpacing](rune.md#layout-spacing-and-corners) for structure and rhythm. Align baselines and optical edges. Use one column for scanning or two columns for visual comparison.
+- Group ordinary rows through alignment and spacing. Reserve cards for distinct objects. Check nested corners against their container and the intended minimum radius.
 
 ## Icons
 
@@ -24,7 +24,7 @@ Choose one icon family from the product library, the platform kit or an approved
 
 1. Derive the primary hue from the product's existing brand or a specific association in the brief. Explain internally what the hue communicates. Choose a supporting hue and, when useful, a restrained complementary accent. Keep status colors distinct from branding.
 2. Build a tonal ramp for each hue. Vary perceptual lightness from near dark to near light, reducing chroma near the extremes. Derive a quieter neutral ramp for surfaces. Preserve the source's light or dark appearance in a restyle unless authorized to change it.
-3. Assign actual sRGB values to named roles for canvas, grouped and raised surfaces, borders, primary and supporting text, action and its label, selection, focus and feedback. Pair meaning with a label, icon or shape. Bind the resolved values to the design. Reuse the roles for illustration and effects.
+3. Map surfaces, borders, text, actions, selection, focus and feedback to [semantic color roles](rune.md#colors-and-surfaces). Bind the variables to their consumers. Pair meaning with a label, icon or shape. Reuse the roles for illustration and effects.
 4. Use gradients only where they explain light or focus. Pick related tones from the ramp, set their direction and inspect the midpoint. Keep busy transitions away from copy.
 5. Compute contrast for the rendered foreground and background in each state, using a contrast tool or the formula below. Composite translucent layers first. Check the worst background under text, icons and focus cues across gradients, images and scrolling surfaces. Aim for at least 4.5:1 for ordinary text and 3:1 for qualifying large text and essential non-text controls or state cues. Change the tone, backing or opacity and recalculate if a pair fails. Do not round up or mark an unmeasured pair as verified.
 
@@ -32,7 +32,7 @@ For manual calculation, normalize each sRGB channel to 0–1. For a channel c at
 
 ## Depth and materials
 
-Use a dark neutral from the current palette for shadows. Start with zero horizontal offset and spread. Let the surface's behavior determine its elevation.
+Apply the [theme's shadow styles](rune.md#shadows-and-effects). When defining new treatments, start with a dark neutral from the current palette, zero horizontal offset and zero spread. Let the surface's behavior determine its elevation.
 
 | Surface | Starting treatment |
 | --- | --- |

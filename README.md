@@ -112,9 +112,10 @@ Use `diff-simplifier` to make a recent change easier to maintain while preservin
 | Skill | Purpose |
 | --- | --- |
 | `build-brand-guide` | Creates HTML brand/product field guides with selectable identity, web/iOS libraries, and working previews tied to a coherent visual system. |
-| `mobile-figma` | Creates or restyles editable phone flows in Figma, compares product and visual directions, critiques rendered screens and reports which prototype routes were played. |
+| `mobile-figma` | Designs and reviews editable phone flows, verifies prototype routes and binds Rune variables, text styles and effects for frontend handoff. |
+| `mobile-figma-local` | Designs the same phone flows and maps variables and styles through the local Figma Desktop Bridge. |
 
-For `mobile-figma`, connect a Figma integration that can edit Design files and capture frames. See [example requests](docs/mobile-figma/examples.md) for new products and close restyles, or review the [sources and licences](docs/mobile-figma/sources.md).
+Use `mobile-figma` with a Figma integration that can edit Design files and capture frames. Use `mobile-figma-local` with `figma-console-local` and the Desktop Bridge plugin. Both support new and existing projects, including [variable and style setup without new screens](docs/mobile-figma/examples.md#prepare-a-frontend-handoff). See the [design examples](docs/mobile-figma/examples.md) and [sources and licences](docs/mobile-figma/sources.md).
 
 ### Marketing and Growth
 

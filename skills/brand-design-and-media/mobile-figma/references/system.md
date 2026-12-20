@@ -2,7 +2,7 @@
 
 ## Separate product rules from visual choices
 
-Use a small working inventory of shared roles, their values or behavior in each direction and any user-approved exceptions. Use existing library names where available. No separate design-system board is needed.
+Keep a small inventory of shared roles, their frontend keys, values or behavior in each direction and any user-approved exceptions. No separate design-system board is needed.
 
 | Level | What to decide | What to check |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Use a small working inventory of shared roles, their values or behavior in each 
 
 ## Build with a clear owner for each decision
 
-1. Inspect the product library before creating local equivalents. Reuse matching instances and the original semantic roles. For a new product define only the type, action, text, surface, spacing, radius and elevation roles the requested screens use.
+1. [Map the library and active theme](rune.md#resolve-the-theme-before-drawing) before creating local equivalents. Reuse matching instances and semantic roles. [Create missing variables and styles](rune.md#make-and-bind-the-roles) for the requested work.
 2. Where alternatives share anatomy, use common component properties, styles and role bindings. Apply direction-specific values through scoped modes or styles when supported. If structure or behavior truly differs, use a separate component for that direction. Scope prototype destinations and temporary state independently even when the appearance is shared.
 3. Keep shared instances connected. Use overrides for content and exposed properties for meaningful variants. Avoid editing shared masters to solve a local problem. If the integration cannot bind a role, use consistent editable values and identify that limitation.
 

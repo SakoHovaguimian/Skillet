@@ -1,8 +1,28 @@
 # Mobile Figma Designer examples
 
-Use `$mobile-figma` in Codex or `/mobile-figma` in Claude Code. Connect a Figma integration with permission to edit Design files and capture frames. Connected flows also need prototype editing. A live walkthrough requires access to presentation mode.
+Use `$mobile-figma` in Codex or `/mobile-figma` in Claude Code. Connect a Figma integration with permission to edit Design files and capture frames. For the local Desktop Bridge, use `$mobile-figma-local` or `/mobile-figma-local` with the target draft connected. Connected flows also need prototype editing. A live walkthrough requires access to presentation mode.
 
 An iteration is a complete design direction. The screen count applies to each direction. Supporting states, including a keyboard shown over a form, stay outside the primary count unless you name them as screens.
+
+## Prepare a frontend handoff
+
+> Use $mobile-figma to design one iOS project list with a navigation header and project cards. Use our active Rune theme. Show the frontend keys for the title, card surface, corners, shadow, padding and gaps.
+
+Both designers create or reuse bindings as they build screens. This example uses Rune's default scales and a sample surface color. The active theme determines the actual values.
+
+| Property | Figma name | Frontend key | Example value |
+| --- | --- | --- | --- |
+| Screen margin | `GRLayout/pageInset` | `GRLayout.pageInset` → `.medium` | 16 pt |
+| Card padding | `GRLayout/cardInset` | `GRLayout.cardInset` → `.medium` | 16 pt |
+| Gap between items | `GRSpacing/group` | `GRSpacing.group` → `.small2` | 12 pt |
+| Card surface | `RNTheme/background/secondary` | `RNTheme.BackgroundKey.secondary` | `#F5F5F7` |
+| Title | `RNFont/TITLE_4` | `RNTheme.FontKey.TITLE_4` | Rounded system, bold, 16 pt |
+| Corner | `RNTheme/radius/small2` | `RNTheme.RadiusKey.small2` | 12 pt |
+| Card shadow | `RNShadow/card` | `RNTheme.ShadowKey.card` | Black 10%, radius 8, x 0, y 4 |
+
+> Use $mobile-figma-local on the selected card in my connected Desktop file. Bind its existing light and dark appearances to Rune variables and styles. Preserve library names, visual appearance and prototype links. Flag any new frontend roles we need.
+
+Expect the same card with verified bindings and a list of mappings by mode. For example, a compatible library style named `Type/Reading` can keep its name and map to `RNTheme.FontKey.BODY_3`. The handoff identifies proposed additions and any properties that remain unbound. This request adds no screens.
 
 ## Three iterations with three screens each
 

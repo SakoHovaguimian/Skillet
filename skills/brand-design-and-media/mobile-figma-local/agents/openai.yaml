@@ -1,0 +1,7 @@
+interface:
+  display_name: "LOCAL Figma Mobile Designer"
+  short_description: "Design phone flows with Rune tokens in Figma Desktop"
+  default_prompt: "Use $mobile-figma-local through the Desktop Bridge to design my phone screens, bind Rune variables and styles, and verify the frontend mappings."
+
+policy:
+  allow_implicit_invocation: false
